@@ -1,8 +1,10 @@
 package me.dmdthd2.springdeveloper.service;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import me.dmdthd2.springdeveloper.dao.Article;
 import me.dmdthd2.springdeveloper.dto.AddArticleRequest;
+import me.dmdthd2.springdeveloper.dto.UpdateArticleRequest;
 import me.dmdthd2.springdeveloper.repository.BlogRepository;
 import org.springframework.stereotype.Service;
 
@@ -22,5 +24,17 @@ public class BlogService {
     }
     public Article findById(long id){
         return  blogRepository.findById(id).orElseThrow(()->new IllegalArgumentException("not found: "+id));
+    }
+
+    public void delete(Long id){
+        blogRepository.deleteById(id);
+    }
+
+    @Transactional //성공하면 반영 실패하면 취소 더티체킹용
+    public Article update(long id, UpdateArticleRequest request){
+        Article article= blogRepository.findById(id)
+                .orElseThrow(()->new IllegalArgumentException("not found"+ id));
+        article.update(request.getTitle(),request.getContent());
+        return article;
     }
 }

@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import me.dmdthd2.springdeveloper.dao.Article;
 import me.dmdthd2.springdeveloper.dto.AddArticleRequest;
 import me.dmdthd2.springdeveloper.dto.ArticleResponse;
+import me.dmdthd2.springdeveloper.dto.UpdateArticleRequest;
 import me.dmdthd2.springdeveloper.service.BlogService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,6 +33,17 @@ public class BlogController {
     public ResponseEntity<ArticleResponse> findArticle(@PathVariable long id){
         Article article = blogService.findById(id);
         return ResponseEntity.ok().body(new ArticleResponse(article));
+    }
+    @DeleteMapping("/api/articles/{id}")
+    public ResponseEntity<Void> deletearticle(@PathVariable long id){
+        blogService.delete(id);
+        return ResponseEntity.ok().build();
+
+    }
+    @PutMapping("/api/articles/{id}")
+    public ResponseEntity<Article> updateArticle(@PathVariable long id, @RequestBody UpdateArticleRequest request){
+        Article updatedArticle = blogService.update(id,request);
+        return ResponseEntity.ok().body(updatedArticle);
     }
 
 }
