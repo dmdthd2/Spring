@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>안녕하세용<span th:text="${name}"></span></h1>
+<table>
+<!--    <div>-->
+<!--        <p th:text="${person.name}"></p>-->
+<!--        <p th:text="${person.age}"></p>-->
+<!--        <p th:text="${person.id}"></p>-->
+<!--    </div>-->
+    <div th:object="${person}">
+        <p th:text="|이름: *{name}|"></p>
+        <p th:text="|나이: *{age}|"></p>
+        <p th:text="|아이디: *{id}|"></p>
+
+        <p>취미:</p>
+        <ul>
+            <li th:each="hobby : *{hobbies}" th:text="${hobby}"></li>
+        </ul>
+    </div>
+
+
+    <tr th:each="item: ${articles}">
+        <th th:text="${item.title}"></th>
+        <th th:text="${item.content}"></th>
+    </tr>
+</table>
+    <div th:if="${error!=null}">
+        에러가 발생냐
+    </div>
+
+<!--    <div th:unless="${error!=null}">-->
+<!--        정상수-->
+<!--    </div>-->
+    <div th:if="${error==null}">
+        정상수 백발백중하는 명사수
+    </div>
+</body>
+</html>
