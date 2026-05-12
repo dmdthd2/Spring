@@ -23,6 +23,12 @@
         </ul>
     </div>
 
+    <div>
+        <h4 th:text="${person.name}"/> <!--preson객체에 겟네임 호출! 시험에 낸대-->
+        <h4 th:text="${person.age}"/>
+
+    </div>
+
 
     <tr th:each="item: ${articles}">
         <th th:text="${item.title}"></th>
@@ -39,5 +45,6 @@
     <div th:if="${error==null}">
         정상수 백발백중하는 명사수
     </div>
-</body>
+
+   <p th:text="${#temporals.format(today, 'MM-dd-yyyy')}"></p></body> <!-- #이거 안하면 객체로 받아들임 temporals이거는 타임리프에서 제공하는 도구임-->
 </html>
