@@ -10,10 +10,15 @@
 </head>
 <body>
 <div class="p-4 text-center bg-light">
-    <h1 class="mb-2">My Blog</h1>
+    <h1 class="mb-2">My World</h1>
     <h5>어서오세요 나의 세상에.</h5>
 </div>
 <div class="container mt-4">
+    <button class="btn-scecondary btn-sm mb-3"
+            onclick="location.href='new-article'"
+            id="create-btn">
+        글 삽이이입
+    </button>
     <div th:each="item : ${articles}" class="mb-3">
         <div class="card">
             <div class="card-header" th:text="${item.id}"></div>
