@@ -42,15 +42,15 @@ if(createButton) {
     })
 }
 const deleteButton = document.getElementById('delete-btn');
-
 if (deleteButton) {
-    deleteButton.addEventListener('click', event => {
-        const id = location.pathname.split('/').pop();
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id");
 
+    deleteButton.addEventListener('click', event => {
         fetch(`/api/articles/${id}`, {
             method: "DELETE"
         }).then(() => {
-            alert("성공적으로 뺐습니다,,");
+            alert("성공적으로 뺐습니다잇,,");
             location.replace('/articles');
         });
     });
